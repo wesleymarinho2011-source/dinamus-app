@@ -1,0 +1,195 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Poppins:wght@300;400;500;600;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Poppins", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Montserrat", sans-serif;
+  
+  --color-dinamus-blue: #177DA6;
+  --color-dinamus-yellow: #F2BB13;
+  --color-dinamus-gold: #F2A71B;
+  --color-dinamus-orange: #F28F16;
+  --color-dinamus-black: #0D0D0D;
+  --color-dinamus-dark: #0A0A0A;
+  --color-dinamus-charcoal: #121212;
+}
+
+@layer base {
+  body {
+    background-color: #0D0D0D;
+    color: #cbd5e1;
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+  
+  /* Scrollbar customization for a dark premium theme */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #0D0D0D;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #27272a;
+    border-radius: 3px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #177DA6;
+  }
+}
+
+/* Print simulation for A4 previews and PDF templates */
+.pdf-page-container {
+  width: 210mm;
+  min-height: 297mm;
+  padding: 18mm 20mm;
+  margin: 0 auto;
+  background: white;
+  color: #1f2937;
+  position: relative;
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.5);
+  box-sizing: border-box;
+  page-break-after: always;
+}
+
+/* Watermark styles */
+.pdf-watermark {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) rotate(-30deg);
+  font-size: 8rem;
+  font-weight: 900;
+  color: rgba(0, 0, 0, 0.02);
+  pointer-events: none;
+  user-select: none;
+  z-index: 0;
+  white-space: nowrap;
+}
+
+/* Smooth motion custom page loader */
+.loader-glow {
+  box-shadow: 0 0 15px 2px rgba(245, 188, 20, 0.3);
+}
+
+/* ==================== A4 WEB PRINT ENGINE CONFIGURATION ==================== */
+@media print {
+  /* 1. Hide extraneous page controls & navigation blocks */
+  nav, 
+  footer, 
+  button, 
+  aside, 
+  header, 
+  .no-print, 
+  [id="sidebar-container"], 
+  [id="top-bar-container"], 
+  [id="actions-header-container"] {
+    display: none !important;
+  }
+  
+  /* 2. Setup print page structure & dimensions */
+  body, html {
+    background: #ffffff !important;
+    background-color: #ffffff !important;
+    color: #1f2937 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    width: 210mm !important;
+    height: 297mm !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  /* 3. Disable layouts and scale restrictions */
+  #root, 
+  main, 
+  .flex-1,
+  .max-w-7xl,
+  .p-4,
+  .sm:p-8,
+  #print-stage-wrapper {
+    background: transparent !important;
+    background-color: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    max-width: 100% !important;
+    width: 100% !important;
+    display: block !important;
+    overflow: visible !important;
+  }
+
+  /* Force elements nesting inside preview stage to take full print size */
+  .scale-90, 
+  .scale-100 {
+    transform: none !important;
+    scale: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    width: 100% !important;
+    transform-origin: top left !important;
+  }
+
+  /* 4. Disable flex container height wrappers during printing */
+  .flex.h-screen {
+    display: block !important;
+    height: auto !important;
+    overflow: visible !important;
+  }
+
+  .w-80, 
+  .w-20 {
+    display: none !important;
+  }
+
+  /* 5. Custom A4 sheets rules */
+  .pdf-page-container {
+    box-shadow: none !important;
+    box-sizing: border-box !important;
+    border: none !important;
+    margin: 0 !important;
+    padding: 18mm 20mm !important;
+    page-break-after: always !important;
+    page-break-inside: avoid !important;
+    display: block !important;
+    position: relative !important;
+    background: #ffffff !important;
+    background-color: #ffffff !important;
+    color: #1f2937 !important;
+    width: 210mm !important;
+    height: 297mm !important;
+  }
+
+  /* Ensure Cover page preserves dark luxurious background context */
+  #pdf-page-1 {
+    background-color: #09090b !important;
+    color: #ffffff !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  /* Preserve colors in vector illustrations / grids */
+  svg {
+    max-width: 100% !important;
+    page-break-inside: avoid !important;
+  }
+
+  /* Critical Fix: Force logo color preservation and ignore filter/grayscale overrides */
+  .logo, 
+  #dinamus-logo, 
+  .dinamus-logo-emblem,
+  #dinamus-emblem-svg, 
+  #dinamus-text-brand, 
+  #dinamus-text-sub,
+  img, 
+  picture {
+    filter: none !important;
+    opacity: 1 !important;
+    mix-blend-mode: normal !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+    color-adjust: exact !important;
+  }
+}

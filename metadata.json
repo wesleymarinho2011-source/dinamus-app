@@ -1,0 +1,6 @@
+{
+  "name": "Dinamus Energia Solar",
+  "description": "Sistema profissional para geração automática de propostas comerciais de energia solar.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
